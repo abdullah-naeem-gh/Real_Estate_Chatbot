@@ -1,4 +1,4 @@
-import { Hero, Navigation, WhatWeOfferSection, PropertiesSection, AboutSection, ContactSection, Footer } from '@/components'
+import { Hero, Navigation, WhatWeOfferSection, WhyChooseUsSection, PropertiesSection, AboutSection, ContactSection, Footer } from '@/components'
 
 export default function Home() {
   return (
@@ -6,6 +6,7 @@ export default function Home() {
       <Navigation />
       <Hero />
       <WhatWeOfferSection />
+      <WhyChooseUsSection />
       <PropertiesSection />
       <AboutSection />
       <ContactSection />

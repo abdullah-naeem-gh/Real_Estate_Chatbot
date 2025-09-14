@@ -3,95 +3,106 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
+import { MapPin, Bed, Bath, Square } from 'lucide-react'
 
 const properties = [
   {
-    id: 'billionaire-mansion',
-    title: 'Billionaire Mansion',
-    location: 'Beverly Hills, CA',
-    price: '$85,000,000',
-    image: 'https://framerusercontent.com/images/8K2Sdoa38Tvzjc8pvmSZ2BNCchs.jpg',
-    bedrooms: 12,
-    bathrooms: 18,
-    sqft: '25,000',
-    featured: true
-  },
-  {
     id: 'the-one',
     title: 'The One',
-    location: 'Bel Air, CA',
-    price: '$295,000,000',
-    image: 'https://framerusercontent.com/images/8K2Sdoa38Tvzjc8pvmSZ2BNCchs.jpg',
-    bedrooms: 21,
-    bathrooms: 42,
-    sqft: '105,000',
-    featured: true
+    location: 'Bel Air, LA',
+    price: '$ 690,000',
+    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    bedrooms: 6,
+    bathrooms: 4,
+    sqft: '2,780',
+    status: 'For Investment'
   },
   {
-    id: 'palazzo-di-amore',
-    title: 'Palazzo di Amore',
-    location: 'Beverly Hills, CA',
-    price: '$195,000,000',
-    image: 'https://framerusercontent.com/images/8K2Sdoa38Tvzjc8pvmSZ2BNCchs.jpg',
-    bedrooms: 15,
-    bathrooms: 25,
-    sqft: '35,000',
-    featured: false
+    id: 'billionaire-mansion',
+    title: 'Billionaire Mansion',
+    location: 'Bel Air, LA',
+    price: '$ 500,000',
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    bedrooms: 5,
+    bathrooms: 3,
+    sqft: '3,800',
+    status: 'For Sell'
   },
   {
     id: 'the-beverly-house',
     title: 'The Beverly House',
     location: 'Beverly Hills, CA',
-    price: '$165,000,000',
-    image: 'https://framerusercontent.com/images/8K2Sdoa38Tvzjc8pvmSZ2BNCchs.jpg',
-    bedrooms: 14,
-    bathrooms: 22,
-    sqft: '30,000',
-    featured: false
+    price: '$ 290,000',
+    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    bedrooms: 3,
+    bathrooms: 2,
+    sqft: '1,500',
+    status: 'For Rent'
+  },
+  {
+    id: 'palazzo-di-amore',
+    title: 'Palazzo di Amore',
+    location: 'Beverly Hills, CA',
+    price: '$ 490,000',
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    bedrooms: 4,
+    bathrooms: 2,
+    sqft: '2,100',
+    status: 'For Rent'
   },
   {
     id: 'the-manor',
     title: 'The Manor',
-    location: 'Holmby Hills, CA',
-    price: '$150,000,000',
-    image: 'https://framerusercontent.com/images/8K2Sdoa38Tvzjc8pvmSZ2BNCchs.jpg',
-    bedrooms: 13,
-    bathrooms: 20,
-    sqft: '28,000',
-    featured: false
+    location: 'Holmby Hills, LA',
+    price: '$ 482,000',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    bedrooms: 7,
+    bathrooms: 5,
+    sqft: '3,100',
+    status: 'For Investment'
   },
   {
     id: 'the-penthouse-at-central-park-tower',
     title: 'The Penthouse at Central Park Tower',
-    location: 'New York, NY',
-    price: '$250,000,000',
-    image: 'https://framerusercontent.com/images/8K2Sdoa38Tvzjc8pvmSZ2BNCchs.jpg',
-    bedrooms: 8,
-    bathrooms: 12,
-    sqft: '17,000',
-    featured: true
+    location: 'Upper East Side, NY',
+    price: '$ 298,000',
+    image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    bedrooms: 2,
+    bathrooms: 2,
+    sqft: '2,200',
+    status: 'For Sell'
   }
 ]
 
 export function PropertiesSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="min-h-screen py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        {/* Header Section */}
+        <div className="mb-16">
+          <motion.div
+            className="inline-block bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-medium mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             Featured Properties
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Discover our handpicked selection of the world&apos;s most exclusive and luxurious properties
-          </p>
-        </motion.div>
+          </motion.div>
 
+          <motion.h2
+            className="text-4xl font-semibold text-[#2c2c2c] mb-6"
+            style={{ fontSize: '36px', fontWeight: 600 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
+          >
+            DISCOVER HOMES TAILORED TO YOUR LIFESTYLE AND NEEDS
+          </motion.h2>
+        </div>
+
+        {/* Properties Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {properties.map((property, index) => (
             <motion.div
@@ -100,58 +111,50 @@ export function PropertiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              whileHover={{ y: -10 }}
+              whileHover={{ y: -5 }}
               className="group"
             >
               <Link href={`/properties/${property.id}`}>
-                <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300">
+                <div className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300">
                   <div className="relative h-64 overflow-hidden">
                     <Image
                       src={property.image}
                       alt={property.title}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    {property.featured && (
-                      <div className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        Featured
-                      </div>
-                    )}
-                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
-                      <span className="text-gray-900 font-semibold">{property.price}</span>
+                    <div className="absolute top-4 right-4 bg-[#2c2c2c] text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      {property.status}
                     </div>
                   </div>
                   
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                    <div className="flex items-center text-gray-600 mb-2">
+                      <MapPin className="w-4 h-4 mr-2" />
+                      <span className="text-sm">{property.location}</span>
+                    </div>
+                    
+                    <h3 className="text-xl font-bold text-[#2c2c2c] mb-4">
                       {property.title}
                     </h3>
-                    <p className="text-gray-600 mb-4 flex items-center">
-                      <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                      </svg>
-                      {property.location}
-                    </p>
                     
-                    <div className="flex justify-between text-sm text-gray-500">
-                      <span className="flex items-center">
-                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
-                        {property.bedrooms} beds
-                      </span>
-                      <span className="flex items-center">
-                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                        </svg>
-                        {property.bathrooms} baths
-                      </span>
-                      <span className="flex items-center">
-                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                        </svg>
-                        {property.sqft} sqft
-                      </span>
+                    <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
+                      <div className="flex items-center">
+                        <Bed className="w-4 h-4 mr-1" />
+                        <span>{property.bedrooms} beds</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Bath className="w-4 h-4 mr-1" />
+                        <span>{property.bathrooms} baths</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Square className="w-4 h-4 mr-1" />
+                        <span>{property.sqft} sq.ft</span>
+                      </div>
+                    </div>
+                    
+                    <div className="text-xl font-bold text-[#2c2c2c]">
+                      {property.price}
                     </div>
                   </div>
                 </div>
@@ -159,24 +162,6 @@ export function PropertiesSection() {
             </motion.div>
           ))}
         </div>
-
-        <motion.div 
-          className="text-center mt-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <Link href="/properties">
-            <motion.button 
-              className="bg-gray-900 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              View All Properties
-            </motion.button>
-          </Link>
-        </motion.div>
       </div>
     </section>
   )

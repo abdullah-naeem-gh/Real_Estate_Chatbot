@@ -12,7 +12,7 @@ const services = [
     description: "Experience unparalleled elegance in our luxury residences, featuring exquisite design, premium amenities, and prime locations for the most discerning tastes.",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
     icon: Home,
-    color: "from-blue-500 to-purple-600"
+    color: "from-gray-800 to-gray-900"
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const services = [
     description: "Discover sustainable living in our eco-friendly properties, designed to minimize environmental impact while offering modern comforts and energy efficiency.",
     image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
     icon: Leaf,
-    color: "from-green-500 to-emerald-600"
+    color: "from-gray-700 to-gray-800"
   },
   {
     id: 3,
@@ -28,7 +28,7 @@ const services = [
     description: "Explore our curated collection of unique vacation homes, offering distinctive architecture and exceptional locations for unforgettable stays.",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
     icon: Plane,
-    color: "from-orange-500 to-red-600"
+    color: "from-gray-600 to-gray-700"
   }
 ]
 
@@ -36,7 +36,7 @@ export function WhatWeOfferSection() {
   const [activeService, setActiveService] = useState(0)
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <section className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="mb-16">
@@ -118,10 +118,10 @@ export function WhatWeOfferSection() {
                 className="space-y-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className={`p-3 rounded-lg bg-gradient-to-r ${services[activeService].color}`}>
+                  <div className="p-3 rounded-lg bg-gray-100">
                     {(() => {
                       const IconComponent = services[activeService].icon;
-                      return <IconComponent className="w-6 h-6 text-white" />;
+                      return <IconComponent className="w-6 h-6 text-black" />;
                     })()}
                   </div>
                   <h3
@@ -167,54 +167,9 @@ export function WhatWeOfferSection() {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-black/20" />
-                  
-                  {/* Image Overlay */}
-                  <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-sm rounded-lg p-4">
-                    <div className="text-4xl font-bold text-gray-900 mb-1">
-                      {String(services[activeService].id).padStart(2, '0')}
-                    </div>
-                    <div className="text-lg font-medium text-gray-700">
-                      {services[activeService].title}
-                    </div>
-                  </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Hover Cards */}
-              <div className="absolute inset-0 pointer-events-none">
-                {services.map((service, index) => (
-                  <motion.div
-                    key={service.id}
-                    className={`absolute top-4 ${
-                      index === 0 ? 'left-4' : 
-                      index === 1 ? 'left-1/2 transform -translate-x-1/2' : 
-                      'right-4'
-                    }`}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ 
-                      opacity: activeService === index ? 1 : 0.3,
-                      scale: activeService === index ? 1 : 0.8
-                    }}
-                    whileHover={{ 
-                      scale: 1.1,
-                      opacity: 1
-                    }}
-                    transition={{ duration: 0.3 }}
-                    onHoverStart={() => setActiveService(index)}
-                  >
-                    <div className={`bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg ${
-                      activeService === index ? 'ring-2 ring-blue-500' : ''
-                    }`}>
-                      <div className="text-sm font-bold text-gray-900">
-                        {String(service.id).padStart(2, '0')}
-                      </div>
-                      <div className="text-xs text-gray-600">
-                        {service.title}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
             </div>
           </motion.div>
         </div>

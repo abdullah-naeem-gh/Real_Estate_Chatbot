@@ -105,7 +105,7 @@ export function PropertiesListing() {
   return (
     <div className="pt-16">
       {/* Hero Section */}
-      <section className="relative h-96 bg-gradient-to-r from-gray-900 to-gray-700 flex items-center justify-center">
+      <section className="relative h-96 bg-[#2c2c2c] flex items-center justify-center">
         <div className="text-center text-white">
           <motion.h1 
             className="text-4xl md:text-6xl font-bold mb-4"
@@ -208,7 +208,7 @@ export function PropertiesListing() {
                         className="object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                       {property.featured && (
-                        <div className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                        <div className="absolute top-4 left-4 bg-[#2c2c2c] text-white px-3 py-1 rounded-full text-sm font-semibold">
                           Featured
                         </div>
                       )}

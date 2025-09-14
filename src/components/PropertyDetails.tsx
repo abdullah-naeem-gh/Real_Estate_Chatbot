@@ -53,7 +53,7 @@ export function PropertyDetails({ property }: PropertyDetailsProps) {
               </svg>
               {property.location}
             </p>
-            <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+            <div className="text-3xl md:text-4xl font-bold text-[#2c2c2c]">
               {property.price}
             </div>
           </motion.div>
@@ -152,7 +152,7 @@ export function PropertyDetails({ property }: PropertyDetailsProps) {
                         transition={{ duration: 0.6, delay: index * 0.1 }}
                         viewport={{ once: true }}
                       >
-                        <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex-shrink-0" />
+                        <div className="w-2 h-2 bg-[#2c2c2c] rounded-full flex-shrink-0" />
                         <span className="text-gray-700">{feature}</span>
                       </motion.div>
                     ))}
@@ -213,7 +213,7 @@ export function PropertyDetails({ property }: PropertyDetailsProps) {
                     <h4 className="text-lg font-semibold text-gray-900 mb-4">Contact Agent</h4>
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-[#2c2c2c] rounded-full flex items-center justify-center">
                           <span className="text-white font-bold">JD</span>
                         </div>
                         <div>

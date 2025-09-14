@@ -1,6 +1,7 @@
 export { Hero } from './Hero'
 export { Navigation } from './Navigation'
 export { WhatWeOfferSection } from './WhatWeOfferSection'
+export { WhyChooseUsSection } from './WhyChooseUsSection'
 export { PropertiesSection } from './PropertiesSection'
 export { AboutSection } from './AboutSection'
 export { ContactSection } from './ContactSection'
